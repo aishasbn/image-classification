@@ -41,17 +41,41 @@ def inject_editorial_theme():
             --pink: #EC4899;
         }
 
-        /* Force light header & remove black bar */
-        header[data-testid="stHeader"] {
-            background: rgba(250, 249, 246, 0.72) !important;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(24, 24, 27, 0.06);
+        /* Force transparent header & toolbar (Share, Favorite, GitHub, Deploy) */
+        header[data-testid="stHeader"],
+        div[data-testid="stToolbar"],
+        div[data-testid="stDecoration"],
+        .stAppToolbar {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
         }
 
         header[data-testid="stHeader"] button,
-        header[data-testid="stHeader"] svg {
+        header[data-testid="stHeader"] a,
+        div[data-testid="stToolbar"] button,
+        div[data-testid="stToolbar"] a {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
             color: #18181B !important;
-            fill: #18181B !important;
+        }
+
+        header[data-testid="stHeader"] button:hover,
+        header[data-testid="stHeader"] a:hover,
+        div[data-testid="stToolbar"] button:hover,
+        div[data-testid="stToolbar"] a:hover {
+            background: rgba(24, 24, 27, 0.06) !important;
+            border-radius: 8px;
+        }
+
+        header[data-testid="stHeader"] svg,
+        div[data-testid="stToolbar"] svg {
+            color: #18181B !important;
+            fill: currentColor !important;
         }
 
         /* Main app background with warm off-white + soft ambient purple-to-pink glow + subtle grain */
@@ -376,7 +400,7 @@ def plot_history_charts(history: list[dict], title_prefix: str):
                 )
             )
         fig_acc.update_layout(title=f"{title_prefix} — Accuracy (%)", xaxis_title="Epoch", yaxis_title="Accuracy (%)")
-        st.plotly_chart(style_plotly(fig_acc, 320), use_container_width=True)
+        st.plotly_chart(style_plotly(fig_acc, 320), width="stretch")
 
     with col2:
         fig_loss = go.Figure()
@@ -402,14 +426,14 @@ def plot_history_charts(history: list[dict], title_prefix: str):
                 )
             )
         fig_loss.update_layout(title=f"{title_prefix} — Loss", xaxis_title="Epoch", yaxis_title="Loss")
-        st.plotly_chart(style_plotly(fig_loss, 320), use_container_width=True)
+        st.plotly_chart(style_plotly(fig_loss, 320), width="stretch")
 
 
 def show_saved_image(rel_path: str, caption: str):
     full_path = Path(__file__).parent / rel_path
     if full_path.exists():
         img = Image.open(full_path)
-        st.image(img, caption=caption, use_container_width=True)
+        st.image(img, caption=caption, width="stretch")
     else:
         st.warning(f"Gambar tidak ditemukan: {rel_path}")
 
@@ -547,7 +571,7 @@ def page_overview(data: dict):
             cliponaxis=False,
         )
         fig.update_layout(coloraxis_showscale=False, xaxis_range=[0, 114])
-        st.plotly_chart(style_plotly(fig, 360), use_container_width=True)
+        st.plotly_chart(style_plotly(fig, 360), width="stretch")
 
     with col_insight:
         st.markdown(
@@ -571,7 +595,7 @@ def page_overview(data: dict):
             unsafe_allow_html=True,
         )
 
-    st.dataframe(df_sum, use_container_width=True, hide_index=True)
+    st.dataframe(df_sum, width="stretch", hide_index=True)
 
     st.markdown('<h2 class="section-heading">Ringkasan Isi Tiap Notebook</h2>', unsafe_allow_html=True)
     c1, c2 = st.columns(2)
@@ -657,7 +681,7 @@ def page_nb01_learning_rate(data: dict):
                 {"Kolom": "Label", "Mean": 0.999000, "Std": 0.817109, "Min": 0.0, "Max": 2.0},
             ]
         )
-        st.dataframe(eda_df, use_container_width=True, hide_index=True)
+        st.dataframe(eda_df, width="stretch", hide_index=True)
         st.markdown(
             """
             <div class="ed-card">
